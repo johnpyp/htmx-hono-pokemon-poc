@@ -2,14 +2,20 @@
   "name": "2026-03-04-htmx-hono-pokemon",
   "type": "module",
   "scripts": {
-    "dev": "wrangler dev",
-    "deploy": "wrangler deploy --minify",
+    "build:css": "tailwindcss -i src/input.css -o public/styles.css",
+    "dev:css": "tailwindcss -i src/input.css -o public/styles.css --watch",
+    "dev:wrangler": "wrangler dev",
+    "dev": "bun run build:css && run-p dev:css dev:wrangler",
+    "deploy": "bun run build:css && wrangler deploy --minify",
     "cf-typegen": "wrangler types --env-interface CloudflareBindings"
   },
   "dependencies": {
     "hono": "^4.12.5"
   },
   "devDependencies": {
-    "wrangler": "^4.4.0"
+    "@tailwindcss/cli": "^4.2.1",
+    "npm-run-all2": "^8.0.4",
+    "tailwindcss": "^4.2.1",
+    "wrangler": "^4.70.0"
   }
 }
